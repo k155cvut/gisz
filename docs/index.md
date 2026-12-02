@@ -250,19 +250,19 @@ Zatímco přednášky vás provedou základní teorií, cvičení se věnují pr
 | **cv.** | **C101** | **C102** | **C103** | **C104** | **téma** | **odevzdání / test** |
 | :---: | :---: | :---: | :---: | :---: | --- | --- |
 |  |  |  | <span class="schedule-note schedule-cancel">25.9. – odpadá</span> | <span class="schedule-note schedule-cancel">25.9. – odpadá</span> |  |  | 
-| 1 | 23.9. | 22.9. | 2.10. | 2.10. | Úvod do práce v prostředí ArcGIS, prostorová data, datové zdroje, atributová tabulka | |
-| 2 | 30.9. | 29.9. | 9.10. | 9.10. | Vektorová data, atributové dotazy, prostorové dotazy, souřadnicové systémy | |
-| 3 | 7.10. | 6.10. | 16.10. | 16.10. | Prostorové funkce (geoprocessing), spatial join | <span class="schedule-deadline">do 11. října zvolit území pro SP </span> |
-| 4 | 14.10. | 13.10. | 23.10. | 23.10. | Práce s externími daty (Excel, CSV), join + příprava na test | |
-| 5 | 21.10. | 20.10. | 30.10. | 30.10.| Rastrová data | <span class="schedule-test">20., 21., 30.10. průběžný test (30 min)</span> |
+| 1 | 23.9. | 22.9. | 2.10. | 2.10. | [Úvod do práce v prostředí ArcGIS, prostorová data, datové zdroje, atributová tabulka](https://k155cvut.github.io/gisz/cviceni/cviceni1/) | |
+| 2 | 30.9. | 29.9. | 9.10. | 9.10. | [Vektorová data, atributové dotazy, prostorové dotazy, souřadnicové systémy](https://k155cvut.github.io/gisz/cviceni/cviceni2/) | |
+| 3 | 7.10. | 6.10. | 16.10. | 16.10. | [Prostorové funkce (geoprocessing), spatial join](https://k155cvut.github.io/gisz/cviceni/cviceni3/) | <span class="schedule-deadline">do 11. října zvolit území pro SP </span> |
+| 4 | 14.10. | 13.10. | 23.10. | 23.10. | [Práce s externími daty (Excel, CSV), join](https://k155cvut.github.io/gisz/cviceni/cviceni4/) + příprava na test | |
+| 5 | 21.10. | 20.10. | 30.10. | 30.10.| [Rastrová data](https://k155cvut.github.io/gisz/cviceni/cviceni5/) | <span class="schedule-test">20., 21., 30.10. průběžný test (30 min)</span> |
 |  | <span class="schedule-note schedule-cancel">28.10. – odpadá</span> |  |  |  |  |  |
-| 6 | 4.11. | 27.10. | 6.11. | 6.11.  | Georeferencování, vektorizace, kontrola topologie, editační funkce (část 1) | <span class="schedule-deadline">1.11.<br>gdb + technická zpráva</span> |
-| 7 | 11.11. | 3.11. | 13.11. | 13.11. | Georeferencování, vektorizace, kontrola topologie, editační funkce (část 2), tvorba layoutu | |
-| 8 | 18.11. | 10.11. | 20.11. | 20.11. | Topografická analýza povrchu, viditelnost, reklasifikace rastrových dat, mapová algebra 1 | |
+| 6 | 4.11. | 27.10. | 6.11. | 6.11.  | [Georeferencování, vektorizace, kontrola topologie, editační funkce (část 1)](https://k155cvut.github.io/gisz/cviceni/cviceni6/) | <span class="schedule-deadline">1.11.<br>gdb + technická zpráva</span> |
+| 7 | 11.11. | 3.11. | 13.11. | 13.11. | [Georeferencování, vektorizace, kontrola topologie, editační funkce (část 2)](https://k155cvut.github.io/gisz/cviceni/cviceni7/) | |
+| 8 | 18.11. | 10.11. | 20.11. | 20.11. | [Topografická analýza povrchu, viditelnost, reklasifikace rastrových dat, mapová algebra 1](https://k155cvut.github.io/gisz/cviceni/cviceni8/) | |
 |  |  | <span class="schedule-note schedule-cancel">17.11.– odpadá</span> |  |  |  |  |
-| 9 | 25.11. | 24.11. | 27.11. | 27.11. | ArcGIS Online, tvorba webových mapových aplikací | |
-| 10 | 2.12. | 1.12. | 4.12. | 4.12. |  Tvorba digitálního modelu terénu | |
-| 11 | 9.12. | 8.12. | 11.12. | 11.12. | Interpolace, mapová algebra 2 | |
+| 9 | 25.11. | 24.11. | 27.11. | 27.11. | [ArcGIS Online, tvorba webových mapových aplikací](https://k155cvut.github.io/gisz/cviceni/cviceni9/) | |
+| 10 | 2.12. | 1.12. | 4.12. | 4.12. |  [Interpolace, mapová algebra 2](https://k155cvut.github.io/gisz/cviceni/cviceni10/) | |
+| 11 | 9.12. | 8.12. | 11.12. | 11.12. | [Hydrologicky korektní digitální modelu terénu](https://k155cvut.github.io/gisz/cviceni/cviceni11/) | |
 | 12 | 16.12. | 15.12. | 18.12. | 18.12. | Prezentace projektů | <span class="schedule-deadline">15.–18.12.<br>webová mapová aplikace</span> |
 
 
