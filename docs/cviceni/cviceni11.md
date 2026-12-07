@@ -3,7 +3,12 @@ icon: custom/vc-numeric-11-box
 title: Cvičení 11
 ---
 
-# Tvorba digitálního modelu terénu
+# Kartografická vizualizace dat
+
+Prostorová data, která jsme v GIS získali nebo vytvořili, je potřeba vhodně prezentovat. Při tvorbě mapy volíme způsob grafického vyjádření jednotlivých datových vrstev s ohledem na charakter dat, účel mapy, její měřítko a cílovou skupinu uživatelů.
+
+
+V tomto cvičení se zaměříme na kartografickou vizualizaci prostorových dat. Vytvoříme jednoduchou topografickou mapu, v níž bude podkladem digitální model reliéfu, který bude doplněn vybranými polohopisnými prvky (sídla, silnice, železnice). Pro jednotlivé vrstvy nastavíme vhodnou symbologii, popisky a vytvoříme mapovou kompozici.
 
 Ve cvičení se naučíte
 {: align=center style="font-size: 1.25rem; font-weight: bold; margin-bottom: 10px;"}
@@ -15,129 +20,343 @@ Ve cvičení se naučíte
 
 <div class="grid cards smaller_padding" markdown>
 
--   :material-terrain:{ .xxxl .middle }
+-   :material-palette:{ .xxxl .middle }
     {.middle style="display:table-cell;min-width:40px;padding-right:.8rem;"}
 
-    vytvořit __digitální model terénu__ v GIS včetně úpravy __symbologie__
+    nastavit vhodnou symbologii rastrových a vektorových dat
     {.middle style="display:table-cell;line-height:normal;"}
 
--   :material-elevation-rise:{ .xxxl .middle }
+-   :material-format-letter-case:{ .xxxl .middle }
     {.middle style="display:table-cell;min-width:40px;padding-right:.8rem;"}
     
-    zpracovat __LiDARová data__{: .primary_colorx} a následně je vizualizovat nebo použít v analýzách
+    pracovat s popisky geografických objektů
     {.middle style="display:table-cell;line-height:normal;"}
+
+-   :material-map:{ .xxxl .middle }
+    {.middle style="display:table-cell;min-width:40px;padding-right:.8rem;"}
+    
+    vytvořit mapovou kompozici a exportovat mapový výstup
+    {.middle style="display:table-cell;line-height:normal;"}
+
 </div>
 
 <hr class="level-1">
 
-## Základní pojmy
-- **digitální model terénu (DMT)** – digitální reprezentace prostorových objektů (obecný pojem obsahující různé způsoby vyjádření terénního reiéfu nebo povrchu)
-- **digitální model reliéfu (DMR)** – digitální reprezentace zemského povrchu (NEbsahuje vegetaci a lidské stavby)
-- **digitální model povrchu (DMP)** – digitální reprezentace zemského povrchu (obsahuje vegetaci a lidské stavby, které jsou pevně spojené s reliéfem)
-- [**TIN**](https://pro.arcgis.com/en/pro-app/3.1/help/data/tin/tin-in-arcgis-pro.htm) – trojúhelníková nepravidelná síť, která nejlépe reprezentuje povrch jako celek
+## Symbologie rastrových dat
 
-???+ note "&nbsp;<span style="color:#448aff">Digitální modely terénu České republiky</span>"
-     - **DMP 1G** – Digitální model povrchu České republiky 1. generace (DMP 1G) představuje zobrazení území včetně staveb a rostlinného pokryvu ve formě nepravidelné sítě výškových bodů (TIN) s úplnou střední chybou výšky **0,4 m** pro přesně vymezené objekty (budovy) a **0,7 m** pro objekty přesně neohraničené (lesy a další prvky rostlinného pokryvu). Model vznikl z dat pořízených metodou leteckého laserového skenování výškopisu území České republiky v letech 2009 až 2013. 
-     - **DMR 4G** – Digitální model reliéfu České republiky 4. generace (DMR 4G) představuje zobrazení přirozeného nebo lidskou činností upraveného zemského povrchu v digitálním tvaru ve formě výšek diskrétních bodů v pravidelné síti (5 x 5 m) bodů o souřadnicích X,Y,H, kde H reprezentuje nadmořskou výšku ve výškovém referenčním systému Balt po vyrovnání (Bpv) s úplnou střední chybou výšky **0,3 m** v odkrytém terénu a **1 m** v zalesněném terénu. Model vznikl z dat pořízených metodou leteckého laserového skenování výškopisu území České republiky v letech 2009 až 2013.
-     - **DMR 5G** – Digitální model reliéfu České republiky 5. generace (DMR 5G) představuje zobrazení přirozeného nebo lidskou činností upraveného zemského povrchu v digitálním tvaru ve formě výšek diskrétních bodů v nepravidelné trojúhelníkové síti (TIN) bodů o souřadnicích X,Y,H, kde H reprezentuje nadmořskou výšku ve výškovém referenčním systému Balt po vyrovnání (Bpv) s úplnou střední chybou výšky **0,18 m** v odkrytém terénu a **0,3 m** v zalesněném terénu. Model vznikl z dat pořízených metodou leteckého laserového skenování výškopisu území České republiky v letech 2009 až 2013. Dokončen byl k 30. 6. 2016 na celém území ČR. (Zdroj: ČÚZK)
+Rastrová data lze v prostředí ArcGIS Pro vizualizovat různými způsoby. Volba symbologie závisí zejména na tom, jakou informaci hodnoty pixelů reprezentují.
 
-## Aplikace Analýzy výškopisu 
-Pro analýzu výškopisu ve webovém prostředí slouží mapová aplikace Analýzy výškopisu od Českého úřadu zeměměřického a katastrálního. Aplikace umožňuje provádějí základních výškových analýz nad daty DMP 1G, DMR 4G a DMR 5G. Pro každou datovou sadu nabízí několik rastrových funkcí (Stínovaný reliéf, Z-faktor apod.). Do rozhraní je možné přidat i vlastní data, a tedy zefektivnit používání aplikace v reálné praxi.
+<div class="grid cards" markdown>
 
-[<span>ags.cuzk.cz/av</span><br>Analýzy výškopisu ČÚZK](https://ags.cuzk.cz/av/){ .md-button .md-button--primary .server_name .external_link_icon_small target="_blank"}
-{: .button_array}
+-   :material-gradient-horizontal: **__Stretch__**
 
-<figure markdown>
-  ![Analýzy výškopisu](../assets/cviceni10/av_cuzk.png){ width="900"}
-  <figcaption>Analýza pole viditelnosti ze zadaného bodu vypočteného nad DMR 5G</figcaption>
-</figure>
+    <hr class="regular_margin">
 
-## Vybrané zdroje výškopisných dat
-- [ČÚZK Geoprohlížeč](https://ags.cuzk.cz/geoprohlizec/)
-    * ZABAGED – [vrstevnice](https://ags.cuzk.cz/arcgis/rest/services/ZABAGED_VRSTEVNICE/MapServer), [DMP 1G](https://ags.cuzk.cz/arcgis2/rest/services/dmp1g/ImageServer), [DMR 4G](https://ags.cuzk.cz/arcgis2/rest/services/dmr4g/ImageServer),  [DMR 5G](https://ags.cuzk.cz/arcgis2/rest/services/dmr5g/ImageServer)
-    * INSPIRE – [nadmořská výška (grid)](https://ags.cuzk.cz/arcgis2/rest/services/INSPIRE_Nadmorska_vyska/ImageServer), [nadmořská výška (TIN)](https://ags.cuzk.cz/arcgis2/rest/services/INSPIRE_Nadmorska_vyska_TIN/MapServer)
-    * Geoportál Praha – [vrstevnice](https://geoportalpraha.cz/vyhledavani?topic=data&type=[opendata])
+    Hodnoty pixelů jsou zobrazeny pomocí spojité barevné stupnice.
 
-## Použité datové podklady
-- Vrstevnice zdůrazněná, Vodní toky, Vodní plochy ([ZABAGED](../../data/#zabaged))
-- Okres ([RÚIAN](../../data/#ruian))
+    Vhodné například pro vizualizaci nadmořské výšky, teploty, sklonitosti nebo koncentrace určité látky.
 
-## Náplň cvičení
-Úkolem bude vytvořit TIN z vrstevnic a hydrologicky exaktní model terénu.
+-   :material-chart-bar: **__Classify__**
 
-???+ note "&nbsp;<span style="color:#448aff">Druhy reprezentace digitálního modelu terénu v GIS</span>"
-     - **vektor**
-        * možnost pokročilejšího modelování vstupních dat
-        * dobře vystihují tvar terénu, ale nereprezentují povrch jako celek
-        * vhodné pro využití v kartografii
+    <hr class="regular_margin">
 
-     - **TIN**
-        * nejlépe reprezentuje povrch jako celek
-        * složitý výpočet
+    Hodnoty pixelů jsou rozděleny do určitého počtu intervalů (tříd). Každé třídě je přiřazena konkrétní barva.
 
-     - **rastr**
-        * poskytuje vlivem vzorkování horší celkovou reprezentaci povrchu
-        * pro analýzy lze využít jednoduché algoritmy
+    Vhodné například pro vyjádření výškových stupňů nebo kategorií sklonitosti.
 
-## Postup
+-   :material-palette-swatch: **__Unique Values__**
 
-### Tvorba TIN
-???+ note "&nbsp;<span style="color:#448aff">Pozn.</span>"
-     TIN vzniká na základě Delaunayho triangulace. Ta rozdělí vstupní body do tzv. Thiessenových polygonů (také Voroniovy diagramy), pro které platí, že z každého místa polygonu je vzdálenost k danému bodu uvnitř polygonu menší než k jakémukoliv jinému bodu ze zadané množiny. Další krok spočívá v propojení bodů v sousedících polygonech.
+    <hr class="regular_margin">
 
-<figure markdown>
-  ![Tvorba triangulace](../assets/cviceni10/triang.png){ width="900"}
-  <figcaption>Postup tvorby Delaunayho triangulace (vpravo) na základě Thiessenových polygonů (vlevo)</figcaption>
-</figure>
+    Každé unikátní hodnotě rastru je přiřazen samostatný symbol, zpravidla barva.
 
-**1.** Nejprve vybereme vhodný zdroj výškopisných dat, která pro výpočet použijeme. V tomto případě se bude jednat o vrstevnice ze ZABAGED, konkrétně využijeme vrstvu *Vrstevnice zdůrazněná*.
+    Vhodné zejména pro rastrová data reprezentující kvalitativní kategorie, například využití půdy nebo půdní typy.
 
-**2.** Většinou není potřeba vytvářet DMT pro celou republiku, což je výpočetně a časově náročné. Pro začátek je tedy vhodné vrstvu vrstevnic oříznout vybraným polygonem pomocí funkce [*Clip*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/clip.htm).
+-   :material-terrain: **__Shaded Relief__**
 
-**3.** Dále je nutné vytvořit TIN pomocí funkce [*Create TIN*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/3d-analyst/create-tin.htm). Ve funkci určíme zázev a místo uložení výsledného TINu včetně jeho součadnicového systému (dle mapy). Následně vyplníme zdrojovou vrstvu výškových dat *Input Features*, tedy vrstevnice oříznuté dle určeného polygonu (v tomto případě zvýrazněné vrstevnice v Klatovském okresu). 
+    <hr class="regular_margin">
 
-**4.** Podle zvolených dat je potřeba nastavit další parametry funkce. Atribut výšky *Height Field* se nastaví automaticky, je potřeba jej ale zkontrolovat. *Type* určuje typ vstupní vrstvy. Jestliže jsou vstupní vrstvou výškové kóty, zvolíme *Mass_Points*. V případě vrstevnic se vybere buď *Hard_Line* či *Soft_Line*.
+    Kombinace barevného vyjádření nadmořské výšky a stínování reliéfu.
 
-???+ note "&nbsp;<span style="color:#448aff">Pozn.</span>"
-     Při vytváření TIN lze kombinovat několik vrstev, tudíž je možné na příklad použít vrstevnice, které budou zpřesněny bodovou vrstvnou výškových kót.
+    Umožňuje současně vyjádřit výškové poměry i tvary zemského povrchu.
 
-<figure markdown>
-  ![Tvorba TIN](../assets/cviceni10/create_tin.png)
-  <figcaption>Tvorba TIN z vrstevnic</figcaption>
-</figure>
+</div>
 
-**5.** Podle rozsahu a detailu vstupních dat může výpočet trvat i několik minut. Výsledkem je terén ve formě TINu a případně vrstva vstupních vrstevnic, kterou lze skrýt.
 
-<figure markdown>
-  ![TIN KT okres](../assets/cviceni10/tin_kt.png){width="400"}
-  <figcaption>Vypočtený TIN pro Klatovský okres</figcaption>
-</figure>
+## Symbologie vektorových dat
 
-**6.** Pokud je potřeba, můžeme TIN následně upravovat/zpřesňovat dalšími výpočty ve funkci [*Edit TIN*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/3d-analyst/edit-tin.htm).
+Vektorová data lze vizualizovat pomocí bodových, liniových a plošných kartografických znaků.
 
-### Převod TIN to Raster
-**1.** Jestliže máme vytvořený TIN, můžeme pokračovat jeho převedením na rastr pomocí funkce [*TIN to Raster*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/3d-analyst/tin-to-raster.htm) (lze převést také rastr do TINu inverzní funkcí).
+Při tvorbě symbologie rozlišujeme, zda zobrazovaný atribut vyjadřuje kvalitativní nebo kvantitativní charakteristiku.
 
-**2.** Ve funkci je potřeba opět určit parametry výpočtu. *Output Data Type* určuje datový typ rastru, tedy zda mohou mít jeho pixely hodnoty desetinných čísel *Floating Point* nebo se hodnoty zaokrouhlí na celá čísla *Integer*. Dále je potřeba určit metodu interpolace dat *Linear* nebo *Natural Neighbors*. Poslední parametr definuje velikost pixelu výstupního rastru.
+<div class="grid cards" markdown>
 
-<figure markdown>
-  ![TIN to Raster](../assets/cviceni10/tin_tor.png)
-  <figcaption>Hodnoty funkce TIN to Raster</figcaption>
-</figure>
+-   :material-shape: **__Single Symbol__**
 
-**3.** Parametr *Cell size* definující velikost pixelu rastru, je potřeba navolit na základě přesnosti vstupních dat a požadované přesnosti právě výstupního rastru. Vyšší přesnost bude znamenat větší velikost rastru na disku.
+    <hr class="regular_margin">
 
-**4.** Takto vypočtený TIN a rastr obsahují také hodnoty mimo zájmové území (ořezový polygon). Tyto hodnoty byly dopočteny na základě triangulace a v ideálním případě je vhodné je smazat. To se provede funkcí [*Extract by Mask*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/extract-by-mask.htm). Jako ořezovou masku nastavíme v tomto případě opět vrstvu Klatovského okresu. 
+    Všechny prvky dané vrstvy jsou zobrazeny stejným kartografickým znakem.
 
-???+ note "&nbsp;<span style="color:#448aff">Pozn.</span>"
-     Ořez je možné provést již pro TIN použitím funkce *Edit TIN*.
+    Například všechny vodní toky zobrazíme modrou linií.
 
-<figure markdown>
-  ![DMT KT](../assets/cviceni10/dmt_kt.png){width="400"}
-  <figcaption>Výsledný digitální model terénu Klatovského okresu s velikostí pixelu 100 m</figcaption>
-</figure>
+-   :material-shape-outline: **__Unique Values__**
 
-### Tvorba hydrologicky korektního rastrového modelu terénu
+    <hr class="regular_margin">
+
+    Jednotlivým kategoriím atributu jsou přiřazeny odlišné kartografické znaky.
+
+    Například dálnice, silnice I., II. a III. třídy zobrazíme odlišnými liniovými znaky.
+
+-   :material-chart-bar: **__Graduated Colors__**
+
+    <hr class="regular_margin">
+
+    Číselné hodnoty atributu jsou rozděleny do intervalů, kterým jsou přiřazeny barvy odpovídající velikosti hodnoty.
+
+    Vhodné například pro vizualizaci hustoty zalidnění jednotlivých obcí.
+
+-   :material-circle-multiple-outline: **__Graduated Symbols__**
+
+    <hr class="regular_margin">
+
+    Prvky jsou rozděleny do tříd podle hodnot číselného atributu. Jednotlivým třídám jsou přiřazeny kartografické znaky různé velikosti.
+
+    Například sídla můžeme zobrazit pomocí kruhových znaků, jejichž velikost odpovídá třídě počtu obyvatel.
+
+</div>
+
+!!! tip "Volba kartografického znaku"
+
+    Při vizualizaci kvalitativních charakteristik využíváme zejména rozdíly v barvě, tvaru nebo struktuře znaku.
+
+    Při vizualizaci kvantitativních charakteristik využíváme zejména rozdíly ve velikosti znaku nebo světlosti barvy.
+
+
+---
+
+## Tvorba jednoduché topografické mapy
+
+Cílem této části cvičení je vytvořit jednoduchou topografickou mapu zájmového území, ve které bude výškopis vyjádřen barevnou hypsometrií a stínovaným reliéfem.
+
+Do mapy dále doplníme vybrané polohopisné prvky – vodní toky, vodní plochy, silnice, železnice a sídla.
+
+
+### Příprava nové mapy
+
+Na záložce *Insert* vytvořte novou mapu (*New Map*).
+
+Do mapy přidejte následující datové vrstvy:
+
+- digitální model reliéfu,
+- vodní toky,
+- vodní plochy,
+- silnice,
+- železnice,
+- sídla,
+- zájmové území.
+
+Odstraňte výchozí podkladovou mapu (*Basemap → None*).
+
+Nastavte rozsah mapy na zájmové území.
+
+V panelu *Contents* vhodně uspořádejte jednotlivé vrstvy. Rastrový DMR bude tvořit spodní vrstvu mapy.
+
+!!! note "Pořadí vrstev"
+
+    Pořadí vrstev v panelu Contents ovlivňuje pořadí jejich vykreslování v mapě.
+
+    Bodové vrstvy obvykle umisťujeme nad liniové vrstvy, liniové vrstvy nad polygonové vrstvy a rastrová podkladová data.
+
+
+### Vizualizace výškopisu
+
+Pro vrstvu `DMR` nastavte vhodnou symbologii.
+
+V panelu *Symbology* si postupně vyzkoušejte:
+
+- *Stretch*,
+- *Classify*,
+- *Shaded Relief*.
+
+Pro výslednou mapu využijte symbologii *Shaded Relief*, která kombinuje barevnou hypsometrii a stínovaný reliéf.
+
+Zvolte vhodnou barevnou stupnici. Barvy by měly být dostatečně světlé a nevýrazné, aby umožňovaly dobrou čitelnost dalších mapových prvků.
+
+!!! tip "Barevná hypsometrie"
+
+    Barevná hypsometrie umožňuje vyjádřit nadmořskou výšku prostřednictvím barevné stupnice.
+
+    Tradičně bývají nižší nadmořské výšky zobrazovány zelenými odstíny, vyšší nadmořské výšky žlutými a hnědými odstíny.
+
+    Zelená barva v tomto případě nevyjadřuje vegetaci, ale nadmořskou výšku.
+
+
+### Vizualizace polohopisných prvků
+
+Nastavte vhodnou symbologii jednotlivých vektorových vrstev.
+
+| Vrstva | Typ symbologie | Doporučený kartografický znak |
+| --- | --- | --- |
+| Vodní toky | Single Symbol | modrá linie |
+| Vodní plochy | Single Symbol | světle modrá plocha |
+| Silnice | Unique Values | liniové znaky odlišené podle kategorie komunikace |
+| Železnice | Single Symbol | tmavý liniový znak |
+| Sídla | Single Symbol | bodový znak |
+
+U vrstvy silnic nastavte symbologii podle atributu obsahujícího informaci o kategorii komunikace.
+
+Jednotlivé kategorie komunikací vhodně odlište barvou a tloušťkou liniového znaku.
+
+!!! tip "Grafická hierarchie mapy"
+
+    Významnější objekty by měly být v mapě graficky výraznější než objekty méně významné.
+
+    Například dálnice zobrazíme výraznějším liniovým znakem než silnice III. třídy.
+
+    Při nastavování symbologie vždy posuzujte výsledný vzhled mapy jako celku, nikoliv pouze vzhled jednotlivých vrstev.
+
+
+### Popisky geografických objektů
+
+Do mapy doplňte názvy sídel.
+
+- vyberte vrstvu sídel v panelu *Contents*,
+- aktivujte záložku *Labeling*,
+- zapněte zobrazování popisků (*Label*),
+- v parametru *Field* vyberte atribut obsahující název sídla,
+- nastavte vhodnou velikost, barvu a typ písma.
+
+Pro zlepšení čitelnosti popisků nad barevným podkladem můžete využít světlý lem písma (*Halo*).
+
+Obdobným způsobem můžete do mapy doplnit také názvy významnějších vodních toků.
+
+!!! tip "Popisky v mapě"
+
+    Popisky by měly být dobře čitelné a jednoznačně přiřaditelné k příslušným geografickým objektům.
+
+    Neměly by se vzájemně překrývat ani zakrývat důležité mapové prvky.
+
+
+---
+
+## Tvorba mapové kompozice
+
+Mapová kompozice představuje uspořádání mapového pole a dalších kompozičních prvků na mapovém listu.
+
+V prostředí ArcGIS Pro vytváříme mapovou kompozici v samostatném zobrazení označovaném jako *Layout*.
+
+
+### Základní kompoziční prvky mapy
+
+<div class="grid cards" markdown>
+
+-   :material-format-title: **__Název mapy__**
+
+    <hr class="regular_margin">
+
+    Informuje o obsahu mapy a zobrazovaném území.
+
+-   :material-map-outline: **__Mapové pole__**
+
+    <hr class="regular_margin">
+
+    Hlavní část mapového listu, ve které jsou zobrazena prostorová data.
+
+-   :material-format-list-bulleted: **__Legenda__**
+
+    <hr class="regular_margin">
+
+    Vysvětluje význam použitých kartografických znaků a barev.
+
+-   :material-ruler: **__Měřítko__**
+
+    <hr class="regular_margin">
+
+    Vyjadřuje vztah mezi vzdáleností v mapě a odpovídající vzdáleností ve skutečnosti.
+
+-   :material-compass-outline: **__Směrovka__**
+
+    <hr class="regular_margin">
+
+    Informuje o orientaci mapy, nejčastěji vyznačuje směr k severu.
+
+-   :material-information-outline: **__Tiráž__**
+
+    <hr class="regular_margin">
+
+    Obsahuje doplňující informace o mapě, například jméno autora, rok vytvoření a zdroje použitých dat.
+
+</div>
+
+
+### Vytvoření mapového listu
+
+Na záložce *Insert* vytvořte novou mapovou kompozici (*New Layout*).
+
+Zvolte formát papíru dle tvaru zobrazovaného území a požadovaného měřítka, např. **A4 – Landscape**.
+
+Pomocí funkce *Insert → Map Frame* vložte do mapové kompozice vytvořenou mapu.
+
+Nastavte měřítko mapy.
+
+V případě potřeby aktivujte mapové pole (*Activate*) a upravte polohu zobrazovaného území.
+
+
+### Doplnění kompozičních prvků
+
+Pomocí nástrojů na záložce *Insert* doplňte do mapy jednotlivé kompoziční prvky.
+
+| Kompoziční prvek | Nástroj v ArcGIS Pro |
+| --- | --- |
+| Název mapy | Text |
+| Mapové pole | Map Frame |
+| Legenda | Legend |
+| Grafické měřítko | Scale Bar |
+| Směrovka | North Arrow |
+| Tiráž | Text |
+
+Jako název mapy použijte například:
+
+**TOPOGRAFICKÁ MAPA OKOLÍ ZDIC**
+
+V legendě upravte názvy datových vrstev a jednotlivých kategorií tak, aby byly srozumitelné uživateli mapy.
+
+Nezapomeňte uvést také informaci o nadmořské výšce, včetně jednotek. Pokud použitá symbologie Shaded Relief nezobrazuje vhodnou výškovou stupnici v legendě, doplňte ji samostatně nebo pro výslednou mapu použijte symbologii Stretch.
+
+V tiráži uveďte autora mapy, rok vytvoření a zdroje dat.
+
+!!! warning "Nejčastější chyby při tvorbě mapy"
+
+    - Nesrozumitelné názvy vrstev v legendě (např. DMR_TTR).
+    - Chybějící jednotky číselných hodnot.
+    - Příliš výrazná podkladová vrstva.
+    - Nevhodně zvolené barvy a velikosti kartografických znaků.
+    - Překrývající se nebo špatně čitelné popisky.
+    - Nevhodné prostorové uspořádání kompozičních prvků.
+    - Chybějící informace o zdrojích dat.
+
+!!! note "Výškový podklad mapy"
+
+    V rámci tohoto cvičení využíváme jako podklad mapy DMR vytvořený metodou Topo to Raster, abychom prezentovali výsledek naší práce.
+
+    Pro běžnou topografickou mapu však může být vhodnější původní DMR vytvořený z dat leteckého laserového skenování, který podrobněji zachycuje skutečné terénní tvary.
+
+
+### Export mapy
+
+Výslednou mapovou kompozici exportujte pomocí nástroje *Share → Export Layout*.
+
+| Parametr | Hodnota |
+| --- | --- |
+| File Type | PDF |
+| Resolution | 300 dpi |
+
+Před exportem zkontrolujte čitelnost mapy, správnost legendy a přítomnost všech požadovaných kompozičních prvků.
+
+
+
+
+<!-- ### Tvorba hydrologicky korektního rastrového modelu terénu
 ???+ note "&nbsp;<span style="color:#448aff">Pozn.</span>"
      Pro některé úlohy potřebujeme hydrologicky korektní model terénu, ve kterém budou respektovány spádnice a voda tedy teoreticky "nepoteče do kopce". Pro takové analýzy není vhodný klasický DMT, protože kvůli výpočetnímu procesu nesplňuje podmínky hydrologické korektnosti.
 
@@ -176,120 +395,4 @@ Pro analýzu výškopisu ve webovém prostředí slouží mapová aplikace Anal�
   ![DMT symbologie](../assets/cviceni10/dmt_sym.png)
   <figcaption>Ukázky různých možností symbologie totožného rastru</figcaption>
 </figure>
-
-
-## Zpracování LAS
-
-
-## Základní pojmy
-- **[LiDAR](https://www.geosken.cz/co-je-lidar-a-jak-funguje/)** – metoda dálkového měření vzdálenosti na základě výpočtu doby šíření pulsu laserového paprsku odraženého od snímaného objektu
-
-- **[LAS](https://pro.arcgis.com/en/pro-app/3.1/help/data/las-dataset/las-dataset-in-arcgis-pro.htm)** – datový formát mračna bodů (point cloud) získaných laserovým skenováním
-
-## Použité datové podklady
-- [DMR 5G](../../data/#dmr-5g)
-
-- [ortofoto ČÚZK](https://ags.cuzk.cz/arcgis1/rest/services/ORTOFOTO/MapServer)
-
-
-### Stažení dat z ČÚZK
-Z [Geoprohlížeče ČÚZK](https://ags.cuzk.cz/geoprohlizec/) lze stáhnout data laserového skenování (mračno bodů) pro Česko. Získání dat DMR 5G, DMR 4G či DMP 1G lze provést přes výběr daného podkladu v záložce *Produkty*. Dále po rozkliknutí ikony tří teček příslušné vrstvy v záložce *Seznam vrstev* je možné vybrat buď možnost   *Exportovat data* nebo *Stáhnout data (předpřipravené jednotky)*.
-
-???+ note "&nbsp;<span style="color:#448aff">Možnosti stažení laserových dat z ČÚZK</span>"
-     - **Exportovat data** – Touto možností lze data zaslat přímo na email. Zároveň je takto možné stáhnout více kladů dat najednou vlastním výběrem (nakreslením polygonu či nahráním vlastní vrstvy k výběru). Stažená data jsou ve formátu *LAS*.
-
-     - **Stáhnout data (předpřipravené jednotky)** – Takto lze data stáhnout postupně dle předpřipravených kladů. Stažená data jsou ve formátu *LAZ*.
-
-### Převod LAZ do LAS
-**1.** Jestliže získáme data ve formátu *ZLAS* nebo *LAZ*, je nutné mračno bodů v ArcGIS Pro konvertovat do formátu *LAS* pomocí funkce [*Convert LAS*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/conversion/convert-las.htm). Takto převedná data již dokáže ArcGIS načíst.
-
-**2.** Do parametru *Input LAS* vložíme z disku vstupní soubor, který chceme převést. Zvolíme adresář výstupních dat *Target Folder* a případně nastavíme parametry převodu.
-
-**3.** Ve druhé části funkce určíme souřadnicový systém mračna bodů. 
-
-<figure markdown>
-  ![Convert LAS](../assets/cviceni10/convert_las.png)
-  <figcaption>Hodnoty funkce Convert LAS</figcaption>
-</figure>
-
-### Vizualizace LAS
-**1.** LAS data je možné zobrazit 2D v mapě nebo 3D ve scéně (ideálně v lokální scéně). Novou scénu vytvoříme v záložce *Insert* – *New Map* – *New Local Scene*.
-
-<figure markdown>
-  ![Porovnání mapy a scény](../assets/cviceni10/map_sc.png){ width="900"}
-  <figcaption>Porovnání zobrazení LAS dat ve 2D mapě (vlevo) a ve 3D scéně (vpravo)</figcaption>
-</figure>
-
-**2.** Různé možnosti vizualizace LAS jsou dostupné po vybrání vrstvy mračna bodů v záložce *LAS Dataset Layer*. Pod ikonou *Symbology* 
-
-<figure markdown>
-  ![Symbologie LAS](../assets/cviceni10/las_s.png){ width="900"}
-  <figcaption>Symbologie LAS</figcaption>
-</figure>
-
-**3.** Výše zmíněné možnosti symbologie se dělí na tři typy: Vizualizace dle bodů, terénem či liniově. Bodové vizualizace nabízejí zobrazení barvy mračna bodů na základě jeho nadmořské výšky (*Elevation*) nebo klasifikace dat (*Class*). Mračno bodů je dále možné symbolizovat jako terén, přičemž barva může být určená nadmořskou výškou (*Elevation*), sklonem terénu (*Slope*) nebo sklonem ke světové straně (*Aspect*). Třetí možnost, vizualizace vrstvy pomocí linií, nabízí zobrazení vrstevnic (*Contour*) a hran (*Edges*).
-
-???+ note "&nbsp;<span style="color:#448aff">Zobrazení LAS Dataset Layer</span>"
-     V záložce *LAS Dataset Layer* (po vybrání příslušného mračna bodů v *Contents*) lze nejen nastavovat možnosti symbologie, ale také je možné určit hustotu zobrazovaných bodů (sekce *Point Thinning*) nebo filtrovat body (sekce *Filters*).
-
-### Texturovaný LAS
-**1.** V některých případech je výhodné mračno bodů obarvit (pokud již texturu neobsahuje v základním nastavení). Stažený LAS z ČÚZK lze otexturovat pomocí ortofota, které se stáhne podobně jako laserová data z [Geoprohlížeče ČÚZK](https://ags.cuzk.cz/geoprohlizec/). Důležité je stáhnout data se stejným kladem, což pro zmíněná data platí.
-
-**2.** Po stažení ortofota vyhledáme v *Geoprocessingu* funkci [*Colorize LAS*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/3d-analyst/colorize-las.htm). Jako *Input Dataset* určímě mračno bodů. Do parametru *Input Image* vložíme vybrané ortofoto a zkontrolujeme přiřazení pásem snímku.
-
-**3.** Dále zvolíme výstupní adresář *Target Folder* a případně specifikujeme název výsledného mračna bodů či jeho kompresi.
-
-<figure markdown>
-  ![Colorize LAS](../assets/cviceni10/col_las.png)
-  <figcaption>Hodnoty funkce Colorize LAS</figcaption>
-</figure>
-
-**4.** Po provedení tohoto výpočtu se v nabídce *Symbology*, kterou jsme využívali při vizualizaci, zobrazí další možnost vizualizace mračna bodů – *RGB*. Po jejím zvolení se body obarví dle vstupního ortofota.
-
-<figure markdown>
-  ![Texturovaný LAS](../assets/cviceni10/text_las.png){ width="900"}
-  <figcaption>Texturovaný LAS</figcaption>
-</figure>
-
-### Vytvoření digitálního modelu terénu
-**1.** Data LiDARového skenování slouží jako podklad pro vytvoření digitálního modelu terénu. V ArcGISu Pro je možné převést LAS do rastru pomocí funkce [*LAS Dataset To Raster*](https://pro.arcgis.com/en/pro-app/latest/tool-reference/conversion/las-dataset-to-raster.htm).
-
-**2.** Vstupními daty *Input LAS Dataset* jsou lasetová data ve formátu LAS. *Value Field* určuje hodnotu, na základě které se vypočte výstupní rastr. Jeho umístění určímě v parametru *Output Raster*. 
-
-**3.** Následně je nutné určit způsob interpolace (viz [cvičení 5](https://k155cvut.github.io/gis-2/cviceni/cviceni5/)). Důležitým parametrem je *Cell Size*, která určuje velikost pixelu (buňky) výstupního rastru. *Z factor* určuje hodnotu zploštění/zvýšení hodnot rastru. V základním nastavení jej ponecháme rovný 1.
-
-<figure markdown>
-  ![LAS Dataset To Raster](../assets/cviceni10/las_tr.png)
-  <figcaption>Hodnoty funkce LAS Dataset To Raster</figcaption>
-</figure>
-
-<figure markdown>
-  ![DMT z LAS](../assets/cviceni10/las_r.png){ width="900"}
-  <figcaption>Digitální model terénu vypočtený na základě laserových dat</figcaption>
-</figure>
-
-
-## Úlohy k procvičení
-
-!!! task-fg-color "Úlohy"
-
-    K řešení následujích úloh použijte datovou sadu [ArcČR
-    500](../../data/#arccr-500) verzi 3.3 dostupnou na disku *S* ve složče
-    ``K155\Public\data\GIS\ArcCR500 3.3``. Zde také najdete souboru s
-    popisem dat ve formátu PDF.
-
-    1. Vytvořte digitální model reliéfu/povrchu z bodových Lidarových dat.
-
-    2. Vytvořte digitální model terénu ve vektorové (TIN) a rastrové
-       (GRID, prostorové rozlišení 90m) reprezentaci na základě vrstevnic
-       pro okres Litoměřice. Jaká je průměrná nadmořská výška takto
-       vytvořeného DMT?
-
-    3. Vypočítejte DMT s využitím výškových kót, vrstevnic, vodních toků,
-       vodních ploch a státní hranice ČR. Dále vypočítejte DMT pouze s
-       využitím výškových kót, vrstevnic a státní hranice ČR. Oba rastry
-       vytvořte s prostorovým rozlišením 1km. Minimální Z hodnotu nastavte
-       na 0. Jaké jsou průměrné nadmořské výšky takto vytvořených DMT?
-
-    4. Pro území Ústeckého kraje vytvořte rastr s prostorovým rozlišením
-       100m, jehož buňky mají hodnoty s normálním rozdělením.
+-->

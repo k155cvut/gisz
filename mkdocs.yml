@@ -13,8 +13,8 @@ nav:
       - Kontrola topologie, tvorba mapového výstupu: cviceni/cviceni7.md
       - Topografická analýza povrchu, viditelnost, reklasifikace rastrových dat, mapová algebra 1: cviceni/cviceni8.md
       - ArcGIS Online, tvorba webových mapových aplikací: cviceni/cviceni9.md
-      - Interpolace a mapová algebra 2: cviceni/cviceni10.md
-      - Tvorba digitálního modelu terénu: cviceni/cviceni11.md
+      - Tvorba DMR, interpolace, mapová algebra 2: cviceni/cviceni10.md
+      - Kartografická vizualizace dat: cviceni/cviceni11.md
   - Data: data.md
   # - Hodnocení: hodnoceni.md
   - Semestrální práce: semestralka.md
