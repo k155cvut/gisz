@@ -86,7 +86,9 @@ Zatímco přednášky vás provedou základní teorií, cvičení se věnují pr
 
 8. [Hydrologické analýzy v GIS](./prednasky/Prednaska-8-Hydrologie-a-modelovani-odtoku-v-GIS.pdf)
    
-9. [Pokročilé prostorové analýzy a modelování](./prednasky/Prednaska-9-Pokrocile-prostorove-analyzy-a-modelovani-geografickych-jevu.pdf) 
+9. [Pokročilé prostorové analýzy a modelování](./prednasky/Prednaska-9-Pokrocile-prostorove-analyzy-a-modelovani-geografickych-jevu.pdf)
+     
+10. [Vizualizace geodat a tematická kartografie](./prednasky/Prednaska-10-Vizualizace-geodat-a-tematicka-kartografie.pdf)
 
 ## Cvičení {: style="margin-bottom:0;"}
 
