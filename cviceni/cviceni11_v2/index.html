@@ -1,0 +1,1837 @@
+<!DOCTYPE html><html lang="cs" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://k155cvut.github.io/gisz/cviceni/cviceni11_v2/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Cvičení 11 - GIS (155GISZ)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M17%2013h-4v4h-2v-4H7v-2h4V7h2v4h4m-5-9A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hydrologicky-korektni-dmr-a-kartograficka-vizualizace-dat" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <!-- Determine classes -->
+
+
+  
+
+
+<!-- Header -->
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+
+    <!-- Link to home -->
+    <a href="https://k155cvut.github.io/" title="← zpět na seznam předmětů" class="md-header__button md-logo" aria-label="GIS (155GISZ)" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="logo">
+
+    </a>
+
+    <!-- Button to open drawer -->
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+
+    <!-- Header title -->
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            <a href="../..">
+              GIS (155GISZ)
+            </a>
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cvičení 11
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color palette toggle -->
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+
+    <!-- User preference: color palette -->
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+
+    <!-- Site language selector -->
+    
+
+    <!-- Button to open search modal -->
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+      </label>
+
+      <!-- Search interface -->
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    <!-- Repository information -->
+    
+  </nav>
+
+  <!-- Navigation tabs (sticky) -->
+  
+    
+      
+<nav class="md-tabs" aria-label="Karty" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Charakteristika předmětu
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../cviceni1/" class="md-tabs__link">
+          
+  
+  
+  Cvičení
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../data/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Data
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../semestralka/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Semestrální práce
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="GIS (155GISZ)" class="md-nav__button md-logo" aria-label="GIS (155GISZ)" data-md-component="logo">
+      
+  <img src="../../assets/favicon.svg" alt="logo">
+
+    </a>
+    GIS (155GISZ)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charakteristika předmětu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cvičení
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cvičení
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni1/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 17h-2V9h-2V7h4m5-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Úvod do práce v prostředí ArcGIS, prostorová data, datové zdroje, atributová tabulka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 11a2 2 0 0 1-2 2h-2v2h4v2H9v-4a2 2 0 0 1 2-2h2V9H9V7h4a2 2 0 0 1 2 2m4-6H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Souřadnicové systémy, atributové a prostorové dotazy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni3/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 10.5a1.5 1.5 0 0 1-1.5 1.5c.84 0 1.5.67 1.5 1.5V15c0 1.11-.89 2-2 2H9v-2h4v-2h-2v-2h2V9H9V7h4c1.11 0 2 .89 2 2m4-6H5c-1.09 0-2 .9-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Prostorové funkce (geoprocessing), spatial join
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni4/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 17h-2v-4H9V7h2v4h2V7h2m4-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Práce s externími daty (Excel, CSV), join
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni5/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 9h-4v2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H9v-2h4v-2H9V7h6m4-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastrová data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni6/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 9h-4v2h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4m4-4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-8 12h2v-2h-2z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Georeferencování, vektorizace, tvorba geodatabáze
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni7/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-8 14 4-8V7H9v2h4l-4 8z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Kontrola topologie, tvorba mapového výstupu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni8/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-8 14h2a2 2 0 0 0 2-2v-1.5a1.5 1.5 0 0 0-1.5-1.5 1.5 1.5 0 0 0 1.5-1.5V9a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v1.5a1.5 1.5 0 0 0 1.5 1.5A1.5 1.5 0 0 0 9 13.5V15a2 2 0 0 0 2 2m0-4h2v2h-2zm0-4h2v2h-2z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Topografická analýza povrchu, viditelnost, reklasifikace rastrových dat, mapová algebra 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni9/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-6 8h-2V9h2zm0-4h-2a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v2H9v2h4a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    ArcGIS Online, tvorba webových mapových aplikací
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni10/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 9h2v6h-2zm7-4v14c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2M10 7H6v2h2v8h2zm8 2a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2c1.11 0 2-.89 2-2z"></path></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Tvorba DMR, interpolace, mapová algebra 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cviceni11/" class="md-nav__link">
+        
+  
+  
+    <!--?xml version="1.0" encoding="UTF-8" standalone="no"?-->
+<svg viewBox="0 0 24 24" version="1.1" id="svg1" sodipodi:docname="numeric-10-box.svg" inkscape:version="1.3 (0e150ed6c4, 2023-07-21)" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+  <defs id="defs1"></defs>
+  <sodipodi:namedview id="namedview1" pagecolor="#505050" bordercolor="#eeeeee" borderopacity="1" inkscape:showpageshadow="0" inkscape:pageopacity="0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:current-layer="svg1"></sodipodi:namedview>
+  <path id="path2" d="M 5 3 A 2 2 0 0 0 3 5 L 3 19 A 2 2 0 0 0 5 21 L 19 21 C 20.109999 21 21 20.109999 21 19 L 21 5 C 21 3.9000011 20.109999 3 19 3 L 5 3 z M 7 7 L 11 7 L 11 17 L 9 17 L 9 9 L 7 9 L 7 7 z M 13 7 L 17 7 L 17 17 L 15 17 L 15 9 L 13 9 L 13 7 z "></path>
+</svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Kartografická vizualizace dat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../semestralka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semestrální práce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="hydrologicky-korektni-dmr-a-kartograficka-vizualizace-dat">Hydrologicky korektní DMR a kartografická vizualizace dat</h1>
+<div class="admonition abstract">
+<p class="admonition-title">Ve cvičení se naučíte</p>
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a6 6 0 0 1-6-6c0-4 6-10.75 6-10.75S18 10 18 14a6 6 0 0 1-6 6"></path></svg></span> pochopit význam hydrologicky korektního digitálního modelu reliéfu</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m3 14 .5.07L8.07 9.5a1.95 1.95 0 0 1 .52-1.91c.78-.79 2.04-.79 2.82 0 .53.52.7 1.26.52 1.91l2.57 2.57.5-.07c.18 0 .35 0 .5.07l3.57-3.57C19 8.35 19 8.18 19 8a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2c-.18 0-.35 0-.5-.07l-3.57 3.57c.07.15.07.32.07.5a2 2 0 0 1-2 2 2 2 0 0 1-2-2l.07-.5-2.57-2.57c-.32.07-.68.07-1 0L4.93 15.5 5 16a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2"></path></svg></span> vytvořit digitální model reliéfu interpolací vektorových výškových dat</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-9 15H5l5-6m0-9H5c-1.11 0-2 .89-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2z"></path></svg></span> porovnat vlastnosti digitálních modelů reliéfu vytvořených různými metodami</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.5 12a1.5 1.5 0 0 1-1.5-1.5A1.5 1.5 0 0 1 17.5 9a1.5 1.5 0 0 1 1.5 1.5 1.5 1.5 0 0 1-1.5 1.5m-3-4A1.5 1.5 0 0 1 13 6.5 1.5 1.5 0 0 1 14.5 5 1.5 1.5 0 0 1 16 6.5 1.5 1.5 0 0 1 14.5 8m-5 0A1.5 1.5 0 0 1 8 6.5 1.5 1.5 0 0 1 9.5 5 1.5 1.5 0 0 1 11 6.5 1.5 1.5 0 0 1 9.5 8m-3 4A1.5 1.5 0 0 1 5 10.5 1.5 1.5 0 0 1 6.5 9 1.5 1.5 0 0 1 8 10.5 1.5 1.5 0 0 1 6.5 12M12 3a9 9 0 0 0-9 9 9 9 0 0 0 9 9 1.5 1.5 0 0 0 1.5-1.5c0-.39-.15-.74-.39-1-.23-.27-.38-.62-.38-1a1.5 1.5 0 0 1 1.5-1.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8"></path></svg></span> nastavit vhodnou symbologii rastrových a vektorových dat</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.06 18a4 4 0 0 1-.2-.89c-.67.7-1.48 1.05-2.41 1.05-.83 0-1.52-.24-2.05-.71-.53-.45-.8-1.06-.8-1.79 0-.88.33-1.56 1-2.05s1.61-.73 2.83-.73h1.4v-.64q0-.735-.45-1.17c-.3-.29-.75-.43-1.33-.43-.52 0-.95.12-1.3.36-.35.25-.52.54-.52.89h-1.46c0-.43.15-.84.45-1.24.28-.4.71-.71 1.22-.94.51-.21 1.06-.35 1.69-.35.98 0 1.74.24 2.29.73s.84 1.16.86 2.02V16c0 .8.1 1.42.3 1.88V18zm-2.4-1.12c.45 0 .88-.11 1.29-.32.4-.21.7-.49.88-.83v-1.57H18.7c-1.77 0-2.66.47-2.66 1.41 0 .43.15.73.46.96.3.23.68.35 1.16.35m-12.2-3.17h4.07L7.5 8.29zM6.64 6h1.72l4.71 12h-1.93l-.97-2.57H4.82L3.86 18H1.93z"></path></svg></span> pracovat s popisky geografických objektů</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m15 19-6-2.11V5l6 2.11M20.5 3h-.16L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5a.5.5 0 0 0 .5.5c.05 0 .11 0 .16-.03L9 18.9l6 2.1 5.64-1.9c.21-.1.36-.25.36-.48V3.5a.5.5 0 0 0-.5-.5"></path></svg></span> vytvořit mapovou kompozici a exportovat mapový výstup</p>
+</li>
+</ul>
+</div>
+<h2 id="zakladni-pojmy">Základní pojmy</h2>
+<ul>
+<li><strong>DMR (digitální model reliéfu)</strong> – digitální reprezentace reliéfu zemského povrchu bez vegetace a staveb</li>
+<li><strong>interpolace</strong> – odhad neznámé hodnoty jevu v daném místě na základě známých hodnot v jeho okolí</li>
+<li><strong>bezodtoká sníženina (sink)</strong> – místo v reliéfu, ze kterého nemůže voda volně povrchově odtékat</li>
+<li><strong>hydrologicky korektní DMR</strong> – digitální model reliéfu upravený tak, aby umožňoval modelování povrchového odtoku vody bez nežádoucích překážek</li>
+<li><strong>symbologie (symbology)</strong> – způsob grafického vyjádření prostorových dat v mapě</li>
+<li><strong>barevná hypsometrie</strong> – vyjádření nadmořské výšky pomocí barevné stupnice</li>
+<li><strong>stínovaný reliéf (hillshade)</strong> – vizualizace tvarů reliéfu simulující jeho osvětlení</li>
+<li><strong>mapová kompozice (layout)</strong> – prostorové uspořádání mapového pole a dalších kompozičních prvků mapy</li>
+</ul>
+<h2 id="hydrologicke-analyzy">Hydrologické analýzy</h2>
+<p>Digitální model reliéfu je jednou ze základních datových vrstev využívaných při modelování pohybu vody v krajině. Na základě nadmořských výšek jednotlivých pixelů můžeme určit například směr povrchového odtoku, místa koncentrace vody, průběh odtokové sítě nebo hranice povodí.</p>
+<p>Hydrologické analýzy nacházejí uplatnění v řadě oblastí:</p>
+<ul>
+<li>modelování povrchového odtoku vody,</li>
+<li>hodnocení povodňového ohrožení,</li>
+<li>hodnocení rizika vodní eroze,</li>
+<li>vymezování povodí,</li>
+<li>návrh protierozních a protipovodňových opatření,</li>
+<li>krajinné a územní plánování.</li>
+</ul>
+<h3 id="hydrologicky-korektni-dmr">Hydrologicky korektní DMR</h3>
+<p>Ani velmi podrobný digitální model reliéfu nemusí být bez dalších úprav vhodný pro hydrologické analýzy.</p>
+<p>V důsledku nepřesností vstupních dat, použité interpolační metody, prostorového rozlišení rastru nebo nezachycení některých objektů (např. propustků pod komunikacemi) mohou v DMR vznikat místa, ve kterých je modelovaný povrchový odtok přerušen.</p>
+<p>Typickým příkladem jsou <strong>bezodtoké sníženiny</strong>, do kterých voda přitéká, ale nemůže z nich podle modelu reliéfu dále odtékat. Jejich přítomnost může ovlivnit správnost modelování odtokové sítě a vymezování povodí.</p>
+<div class="admonition warning">
+<p class="admonition-title">Bezodtoká sníženina nemusí být chybou DMR</p>
+<p>Některé sníženiny představují skutečné terénní tvary, například přirozené deprese, lomy nebo terénní úpravy.</p>
+<p>Cílem hydrologické úpravy DMR proto není vytvořit obecně přesnější model reliéfu, ale model vhodný pro určitý typ hydrologických analýz.</p>
+</div>
+<h3 id="tvorba-hydrologicky-korektniho-dmr">Tvorba hydrologicky korektního DMR</h3>
+<p>Existují dva základní přístupy k tvorbě hydrologicky korektního DMR.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m3 14 .5.07L8.07 9.5a1.95 1.95 0 0 1 .52-1.91c.78-.79 2.04-.79 2.82 0 .53.52.7 1.26.52 1.91l2.57 2.57.5-.07c.18 0 .35 0 .5.07l3.57-3.57C19 8.35 19 8.18 19 8a2 2 0 0 1 2-2 2 2 0 0 1 2 2 2 2 0 0 1-2 2c-.18 0-.35 0-.5-.07l-3.57 3.57c.07.15.07.32.07.5a2 2 0 0 1-2 2 2 2 0 0 1-2-2l.07-.5-2.57-2.57c-.32.07-.68.07-1 0L4.93 15.5 5 16a2 2 0 0 1-2 2 2 2 0 0 1-2-2 2 2 0 0 1 2-2"></path></svg></span> <strong><strong>Interpolace vstupních výškových dat</strong></strong></p>
+<hr class="regular_margin">
+<p>Při interpolaci výškových dat jsou současně zohledňovány odtokové poměry v území. Kromě výškových bodů a vrstevnic lze jako vstup využít také informace o průběhu vodních toků a dalších terénních prvcích.</p>
+<p>Výsledkem je nový digitální model reliéfu.</p>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/topo-to-raster.htm"><span>pro.arcgis.com</span><br>Topo to Raster</a></p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 4v4h4V4zm6 0v4h4V4zm0 6v4h4v-4zm0 6v4h4v-4zm-2 4v-4h-4v4zm-6 0v-4H4v4zm0-6v-4H4v4zm0-6V4H4v4zm2 6h4v-4h-4zM4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4c-1.08 0-2-.9-2-2V4a2 2 0 0 1 2-2"></path></svg></span> <strong><strong>Úprava existujícího DMR</strong></strong></p>
+<hr class="regular_margin">
+<p>V již existujícím digitálním modelu reliéfu jsou identifikovány a následně odstraněny nežádoucí bezodtoké sníženiny. Jednou z možností je jejich vyplnění, tj. zvýšení nadmořské výšky příslušných pixelů.</p>
+<p>Výsledkem je hydrologicky upravený původní DMR.</p>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-fill-works.htm"><span>pro.arcgis.com</span><br>Fill</a></p>
+</li>
+</ul>
+</div>
+<p>V rámci tohoto cvičení využijeme první z uvedených přístupů – interpolaci vstupních dat pomocí nástroje <em>Topo to Raster</em>.</p>
+<h3 id="vybrane-nastroje-pro-hydrologicke-analyzy">Vybrané nástroje pro hydrologické analýzy</h3>
+<p>V prostředí ArcGIS Pro jsou nástroje pro hydrologické analýzy dostupné v sadě <em>Spatial Analyst Tools → Hydrology</em>.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 6.41 6.41 5 17 15.59V9h2v10H9v-2h6.59z"></path></svg></span> <strong><strong>Flow Direction</strong></strong></p>
+<hr class="regular_margin">
+<p>Nástroj určuje směr odtoku vody z jednotlivých pixelů digitálního modelu reliéfu.</p>
+<p>Při použití metody D8 je pro každý pixel hodnoceno osm sousedních pixelů a určen směr nejstrmějšího poklesu terénu.</p>
+<p>Výsledkem je celočíselný rastr, jehož hodnoty vyjadřují směr odtoku.</p>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-flow-direction-works.htm"><span>pro.arcgis.com</span><br>How Flow Direction works</a></p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 3.25S16 10 16 14c0 3.31-2.69 6-6 6s-6-2.69-6-6c0-4 6-10.75 6-10.75M20 7v6h-2V7zm-2 10h2v-2h-2z"></path></svg></span> <strong><strong>Sink</strong></strong></p>
+<hr class="regular_margin">
+<p>Nástroj identifikuje bezodtoké sníženiny, tj. místa, ve kterých je přerušen modelovaný povrchový odtok.</p>
+<p>Vstupem je rastr směru odtoku vypočtený metodou D8.</p>
+<p>Výsledkem je celočíselný rastr, ve kterém má každá identifikovaná sníženina vlastní unikátní hodnotu.</p>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-sink-works.htm"><span>pro.arcgis.com</span><br>How Sink works</a></p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c0 .7.12 1.36.34 2H12c-3.31 0-6-2.69-6-6 0-4 6-10.75 6-10.75S16.31 8.1 17.62 12c-3.12.22-5.62 2.82-5.62 6m7-1v-3h-2v3h-3v2h3v3h2v-3h3v-2z"></path></svg></span> <strong><strong>Fill</strong></strong></p>
+<hr class="regular_margin">
+<p>Nástroj vyplňuje bezodtoké sníženiny v digitálním modelu reliéfu zvýšením nadmořské výšky příslušných pixelů.</p>
+<p>Parametrem <em>Z limit</em> lze omezit maximální hloubku vyplňovaných sníženin.</p>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-fill-works.htm"><span>pro.arcgis.com</span><br>How Fill works</a></p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 14h2v2h-2c-1.38 0-2.74-.35-4-1-2.5 1.3-5.5 1.3-8 0-1.26.65-2.63 1-4 1H2v-2h2c1.39 0 2.78-.47 4-1.33 2.44 1.71 5.56 1.71 8 0 1.22.86 2.61 1.33 4 1.33m0 6h2v2h-2c-1.38 0-2.74-.35-4-1-2.5 1.3-5.5 1.3-8 0-1.26.65-2.63 1-4 1H2v-2h2c1.39 0 2.78-.47 4-1.33 2.44 1.71 5.56 1.71 8 0 1.22.86 2.61 1.33 4 1.33m2-14-4-4v3h-5v2h5v3"></path></svg></span> <strong><strong>Flow Accumulation</strong></strong></p>
+<hr class="regular_margin">
+<p>Nástroj umožňuje identifikovat místa koncentrace povrchového odtoku.</p>
+<p>Bez použití váhového rastru odpovídá výsledná hodnota počtu pixelů, ze kterých do daného pixelu přitéká voda.</p>
+<p>Vyšší hodnoty obvykle indikují místa, kde se soustřeďuje povrchový odtok, například údolnice nebo koryta vodních toků.</p>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-flow-accumulation-works.htm"><span>pro.arcgis.com</span><br>How Flow Accumulation works</a></p>
+</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Další informace</p>
+<p>Podrobnější informace o hydrologických analýzách naleznete například v následujících zdrojích:</p>
+<ul>
+<li><a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/an-overview-of-the-hydrology-tools.htm">Esri – An overview of the Hydrology toolset</a></li>
+<li><a href="https://home.ef.jcu.cz/~klufova/GIS/GIS2/_book/anal%C3%BDzy-povrch-.html">Jihočeská univerzita – Geografické informační systémy 2, kapitola Analýzy povrchů</a></li>
+</ul>
+</div>
+<h2 id="napln-cviceni">Náplň cvičení</h2>
+<p>Cvičení se skládá ze dvou částí.</p>
+<p>V první části se zaměříme na tvorbu digitálního modelu reliéfu vhodného pro hydrologické analýzy. Vytvoříme DMR interpolací vektorových výškových dat a porovnáme jeho vlastnosti s DMR vytvořeným z dat leteckého laserového skenování (LiDAR).</p>
+<p>Ve druhé části se zaměříme na kartografickou vizualizaci prostorových dat. Vytvořený DMR využijeme jako podklad jednoduché topografické mapy, do které doplníme vybrané polohopisné prvky. Nastavíme vhodnou symbologii jednotlivých vrstev, popisky a vytvoříme mapovou kompozici.</p>
+<h2 id="pouzite-datove-podklady">Použité datové podklady</h2>
+<p>V rámci cvičení budeme pracovat s územím v okolí Zdic na Berounsku, v oblasti soutoku Litavky a Červeného potoka.</p>
+<table>
+<thead>
+<tr>
+<th>Datová vrstva</th>
+<th>Typ dat</th>
+<th>Zdroj dat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DMR 5G</td>
+<td>rastr vytvořený z LAZ dat</td>
+<td>ČÚZK</td>
+</tr>
+<tr>
+<td>Vrstevnice</td>
+<td>linie</td>
+<td>ZABAGED – výškopis</td>
+</tr>
+<tr>
+<td>Kótované body</td>
+<td>body</td>
+<td>ZABAGED</td>
+</tr>
+<tr>
+<td>Vodní toky</td>
+<td>linie</td>
+<td>ZABAGED</td>
+</tr>
+<tr>
+<td>Vodní plochy</td>
+<td>polygony</td>
+<td>ZABAGED</td>
+</tr>
+<tr>
+<td>Silnice</td>
+<td>linie</td>
+<td>ZABAGED</td>
+</tr>
+<tr>
+<td>Železnice</td>
+<td>linie</td>
+<td>ZABAGED</td>
+</tr>
+<tr>
+<td>Sídla</td>
+<td>body</td>
+<td>RÚIAN</td>
+</tr>
+<tr>
+<td>Zájmové území</td>
+<td>polygon</td>
+<td>vyučující</td>
+</tr>
+</tbody>
+</table>
+<p>Data jsou dostupná v předpřipravené souborové geodatabázi.</p>
+<div class="admonition note">
+<p class="admonition-title">Rozsah zájmového území</p>
+<p>Pro potřeby tvorby mapy budeme pracovat s územím o přibližném rozsahu 4 × 4 km.</p>
+<p>Vstupní výšková data pokrývají také jeho bezprostřední okolí, abychom omezili vliv okrajových efektů při interpolaci a hydrologických analýzách.</p>
+<p>Pro komplexní hydrologické analýzy by bylo nutné zohlednit rozsah celého přispívajícího povodí.</p>
+</div>
+<hr>
+<h2 id="priprava-dat">Příprava dat</h2>
+<h3 id="1-zalozeni-projektu-v-arcgis-pro">1. Založení projektu v ArcGIS Pro</h3>
+<ul>
+<li>založte nový projekt v ArcGIS Pro,</li>
+<li>nastavte souřadnicový systém mapy na <em>S-JTSK / Krovak East North (EPSG:5514)</em>,</li>
+<li>připojte složku se vstupními daty,</li>
+<li>přidejte do mapy všechny potřebné datové vrstvy.</li>
+</ul>
+<p>Prohlédněte si jednotlivé datové vrstvy a jejich atributové tabulky.</p>
+<p>U vrstev vrstevnic a kótovaných bodů identifikujte atribut obsahující informaci o nadmořské výšce.</p>
+<h3 id="2-digitalni-model-reliefu">2. Digitální model reliéfu</h3>
+<p>V předchozím cvičení jsme si ukázali postup tvorby digitálního modelu reliéfu z dat leteckého laserového skenování dostupných ve formátu LAZ.</p>
+<p>Pro potřeby tohoto cvičení máme již takto vytvořený DMR k dispozici (vrstva <code>DMR_LAS</code>).</p>
+<p>Prohlédněte si jeho vlastnosti (<em>Properties → Source → Raster Information</em>).</p>
+<p>Zjistěte:</p>
+<ul>
+<li>velikost pixelu (<em>Cell Size</em>),</li>
+<li>počet řádků a sloupců (<em>Rows and Columns</em>),</li>
+<li>typ pixelu (<em>Pixel Type</em>),</li>
+<li>minimální a maximální nadmořskou výšku (<em>Statistics</em>).</li>
+</ul>
+<p>Pro porovnání obou DMR budeme pracovat s velikostí pixelu <strong>5 m</strong>.</p>
+<hr>
+<h2 id="identifikace-bezodtokych-snizenin-v-dmr">Identifikace bezodtokých sníženin v DMR</h2>
+<h3 id="3-vypocet-smeru-odtoku">3. Výpočet směru odtoku</h3>
+<p>Pomocí funkce <strong>FLOW DIRECTION</strong> vytvořte z vrstvy <code>DMR_LAS</code> rastr směru odtoku.</p>
+<p><em>Spatial Analyst Tools → Hydrology → Flow Direction</em></p>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Hodnota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input surface raster</td>
+<td>DMR_LAS</td>
+</tr>
+<tr>
+<td>Output flow direction raster</td>
+<td>FD_LAS</td>
+</tr>
+<tr>
+<td>Flow direction type</td>
+<td>D8</td>
+</tr>
+</tbody>
+</table>
+<p>Ostatní parametry ponechte ve výchozím nastavení.</p>
+<p>Prohlédněte si výsledný rastr.</p>
+<div class="admonition info">
+<p class="admonition-title">Metoda D8</p>
+<p>Při použití metody D8 je pro každý pixel digitálního modelu reliéfu určen směr odtoku do jednoho z osmi sousedních pixelů.</p>
+<p>Jednotlivé směry odtoku jsou reprezentovány číselnými kódy.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">SZ</th>
+<th style="text-align: center;">S</th>
+<th style="text-align: center;">SV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">128</td>
+</tr>
+<tr>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Například hodnota 1 reprezentuje odtok směrem na východ, hodnota 4 směrem na jih a hodnota 64 směrem na sever.</p>
+<p>V problematických místech mohou výsledné hodnoty odpovídat také součtu více směrových kódů.</p>
+<p><a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-flow-direction-works.htm">Princip výpočtu směru odtoku</a></p>
+</div>
+<h3 id="4-identifikace-bezodtokych-snizenin">4. Identifikace bezodtokých sníženin</h3>
+<p>Pomocí funkce <strong>SINK</strong> identifikujte bezodtoké sníženiny v digitálním modelu reliéfu.</p>
+<p><em>Spatial Analyst Tools → Hydrology → Sink</em></p>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Hodnota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input D8 flow direction raster</td>
+<td>FD_LAS</td>
+</tr>
+<tr>
+<td>Output raster</td>
+<td>Sink_LAS</td>
+</tr>
+</tbody>
+</table>
+<p>Každá identifikovaná sníženina má ve výsledném rastru přiřazenu vlastní unikátní hodnotu. Ostatní pixely mají hodnotu <em>NoData</em>.</p>
+<p>Otevřete atributovou tabulku výsledného rastru.</p>
+<table>
+<thead>
+<tr>
+<th>Atribut</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>identifikátor sníženiny</td>
+</tr>
+<tr>
+<td>Count</td>
+<td>počet pixelů tvořících danou sníženinu</td>
+</tr>
+</tbody>
+</table>
+<p>Pokud atributová tabulka není vytvořena, použijte funkci <strong>BUILD RASTER ATTRIBUTE TABLE</strong>.</p>
+<div class="admonition question">
+<p class="admonition-title">Zamyslete se</p>
+<ul>
+<li>Kolik bezodtokých sníženin bylo v DMR identifikováno?</li>
+<li>Jsou sníženiny tvořeny pouze jedním pixelem, nebo více pixely?</li>
+<li>V jakých částech území se sníženiny nacházejí?</li>
+<li>Jaké mohou být příčiny jejich vzniku?</li>
+</ul>
+</div>
+<p>Zobrazte výslednou vrstvu nad ortofotem nebo stínovaným reliéfem a pokuste se identifikovat příčiny vzniku některých sníženin.</p>
+<hr>
+<h2 id="tvorba-hydrologicky-korektniho-dmr_1">Tvorba hydrologicky korektního DMR</h2>
+<h3 id="topo-to-raster">Topo to Raster</h3>
+<p><em>Topo to Raster</em> je interpolační metoda navržená speciálně pro tvorbu hydrologicky korektních digitálních modelů reliéfu.</p>
+<p>Na rozdíl od běžných interpolačních metod umožňuje vedle samotných výškových údajů využívat také informace o dalších terénních prvcích, zejména o průběhu vodních toků.</p>
+<p>Při interpolaci se algoritmus snaží vytvořit spojitý výškový povrch, který respektuje odtokové poměry v území, a odstranit nežádoucí bezodtoké sníženiny.</p>
+<p>Mezi podporované typy vstupních dat patří například:</p>
+<table>
+<thead>
+<tr>
+<th>Typ vstupních dat</th>
+<th>Popis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Point elevation</td>
+<td>výškové body</td>
+</tr>
+<tr>
+<td>Contour</td>
+<td>vrstevnice</td>
+</tr>
+<tr>
+<td>Stream</td>
+<td>vodní toky</td>
+</tr>
+<tr>
+<td>Sink</td>
+<td>známé bezodtoké sníženiny</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>hranice území</td>
+</tr>
+<tr>
+<td>Lake</td>
+<td>vodní plochy</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Vodní toky jako vstupní data</p>
+<p>Vodní toky nemusí obsahovat atribut nadmořské výšky.</p>
+<p>Jejich průběh poskytuje algoritmu informaci o poloze odtokové sítě. Linie vodních toků musí být orientovány ve směru toku, tedy od pramene směrem k ústí.</p>
+<p>Správnost a kvalita vstupní hydrografické sítě ovlivňuje kvalitu výsledného DMR.</p>
+</div>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-topo-to-raster-works.htm"><span>pro.arcgis.com</span><br>How Topo to Raster works</a></p>
+<h3 id="5-interpolace-vyskovych-dat">5. Interpolace výškových dat</h3>
+<p>Pomocí funkce <strong>TOPO TO RASTER</strong> vytvořte nový digitální model reliéfu.</p>
+<p><em>Spatial Analyst Tools → Interpolation → Topo to Raster</em></p>
+<p>V parametru <em>Input feature data</em> nastavte vstupní datové vrstvy:</p>
+<table>
+<thead>
+<tr>
+<th>Feature layer</th>
+<th>Field</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vrstevnice</td>
+<td>atribut nadmořské výšky</td>
+<td>Contour</td>
+</tr>
+<tr>
+<td>Kótované body</td>
+<td>atribut nadmořské výšky</td>
+<td>Point elevation</td>
+</tr>
+<tr>
+<td>Vodní toky</td>
+<td>–</td>
+<td>Stream</td>
+</tr>
+</tbody>
+</table>
+<p>Dále nastavte následující parametry:</p>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Hodnota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output surface raster</td>
+<td>DMR_TTR</td>
+</tr>
+<tr>
+<td>Output cell size</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Output extent</td>
+<td>rozsah vrstvy DMR_LAS</td>
+</tr>
+<tr>
+<td>Drainage enforcement</td>
+<td>Enforce</td>
+</tr>
+<tr>
+<td>Primary type of input data</td>
+<td>Contour</td>
+</tr>
+</tbody>
+</table>
+<p>V záložce <em>Environments</em> nastavte:</p>
+<ul>
+<li><em>Output Coordinate System</em> – S-JTSK / Krovak East North,</li>
+<li><em>Snap Raster</em> – DMR_LAS.</li>
+</ul>
+<p>Ostatní parametry ponechte ve výchozím nastavení.</p>
+<div class="admonition note">
+<p class="admonition-title">Drainage enforcement</p>
+<p>Parametr určuje, zda se bude algoritmus při interpolaci snažit odstraňovat bezodtoké sníženiny.</p>
+<ul>
+<li><em>Enforce</em> – algoritmus se snaží odstranit bezodtoké sníženiny.</li>
+<li><em>Do not enforce</em> – odstranění sníženin není vynucováno.</li>
+<li><em>Enforce with sink</em> – jsou zachovány sníženiny, jejichž poloha je explicitně zadána vstupní bodovou vrstvou.</li>
+</ul>
+<p>Ani při použití možnosti <em>Enforce</em> nemusí být odstraněny všechny nežádoucí sníženiny.</p>
+</div>
+<hr>
+<h2 id="porovnani-digitalnich-modelu-reliefu">Porovnání digitálních modelů reliéfu</h2>
+<h3 id="6-vizualni-porovnani-dmr">6. Vizuální porovnání DMR</h3>
+<p>Vhodnou vizualizací pro porovnávání tvaru reliéfu je stínovaný reliéf.</p>
+<p>Pro oba digitální modely reliéfu nastavte stejnou symbologii typu <em>Shaded Relief</em>, případně využijte rastrovou funkci <em>Hillshade</em>.</p>
+<p>Při porovnávání použijte stejné parametry osvětlení a stejnou barevnou stupnici.</p>
+<p>Pomocí nástroje <em>Swipe</em> nebo postupným zapínáním a vypínáním vrstev porovnejte oba digitální modely reliéfu.</p>
+<div class="admonition question">
+<p class="admonition-title">Zamyslete se</p>
+<ul>
+<li>Který model obsahuje více detailů?</li>
+<li>Ve kterých částech území jsou rozdíly mezi modely nejvíce patrné?</li>
+<li>Jakým způsobem se v interpolovaném DMR projevuje průběh vodních toků?</li>
+<li>Jsou v obou modelech stejně dobře zachyceny dopravní náspy a další drobné terénní tvary?</li>
+</ul>
+</div>
+<h3 id="7-porovnani-vyskytu-bezodtokych-snizenin">7. Porovnání výskytu bezodtokých sníženin</h3>
+<p>Pro nově vytvořený digitální model reliéfu zopakujte postup z kroků 3 a 4.</p>
+<table>
+<thead>
+<tr>
+<th>Funkce</th>
+<th>Vstupní vrstva</th>
+<th>Výstupní vrstva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flow Direction (D8)</td>
+<td>DMR_TTR</td>
+<td>FD_TTR</td>
+</tr>
+<tr>
+<td>Sink</td>
+<td>FD_TTR</td>
+<td>Sink_TTR</td>
+</tr>
+</tbody>
+</table>
+<p>Porovnejte počet a prostorové rozmístění identifikovaných sníženin v obou digitálních modelech reliéfu.</p>
+<p>Pro porovnání využijte atributové tabulky vrstev <code>Sink_LAS</code> a <code>Sink_TTR</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Charakteristika</th>
+<th>DMR_LAS</th>
+<th>DMR_TTR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Počet identifikovaných sníženin</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Celkový počet pixelů tvořících sníženiny</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Celková výměra sníženin [m²]</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Celkovou výměru pixelů identifikovaných jako sníženiny vypočtěte vynásobením jejich počtu plochou jednoho pixelu.</p>
+<p>Při velikosti pixelu 5 × 5 m odpovídá plocha jednoho pixelu 25 m².</p>
+<p>Pokud nebyla identifikována žádná sníženina, zaznamenejte nulový počet.</p>
+<div class="admonition question">
+<p class="admonition-title">Zamyslete se</p>
+<ul>
+<li>Ve kterém DMR bylo identifikováno více bezodtokých sníženin?</li>
+<li>Jak se změnilo jejich prostorové rozmístění?</li>
+<li>Splnila použitá interpolační metoda očekávání?</li>
+<li>Znamená menší počet sníženin automaticky vyšší výškovou přesnost DMR?</li>
+</ul>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Interpretace výsledků</p>
+<p>Různé metody tvorby DMR mohou vést k rozdílným výsledkům.</p>
+<p>DMR vytvořený z dat leteckého laserového skenování obvykle lépe zachycuje drobné terénní tvary, zatímco DMR vytvořený metodou <em>Topo to Raster</em> je navržen s ohledem na modelování povrchového odtoku.</p>
+<p>Menší počet bezodtokých sníženin však sám o sobě nezaručuje správný průběh modelované odtokové sítě.</p>
+<p>Použité vrstevnice mohou být navíc odvozeny ze stejných zdrojových výškových dat jako DMR_LAS. Nejedná se tedy nutně o dva nezávislé zdroje dat, ale především o dva různé postupy tvorby výškového modelu.</p>
+</div>
+<h3 id="8-vypocet-rozdiloveho-rastru-rozsirujici-uloha">8. Výpočet rozdílového rastru (rozšiřující úloha)</h3>
+<p>Pomocí funkce <strong>RASTER CALCULATOR</strong> vypočtěte rozdíl nadmořských výšek obou digitálních modelů reliéfu.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="s2">"DMR_TTR"</span> <span class="o">-</span> <span class="s2">"DMR_LAS"</span>
+</code></pre></div>
+<p>Výsledný rastr pojmenujte <code>Rozdil_DMR</code>.</p>
+<p>Pro jeho vizualizaci využijte divergentní barevnou stupnici se středem v hodnotě 0.</p>
+<table>
+<thead>
+<tr>
+<th>Hodnota pixelu</th>
+<th>Interpretace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>záporná</td>
+<td>interpolovaný DMR má nižší nadmořskou výšku</td>
+</tr>
+<tr>
+<td>nulová</td>
+<td>oba DMR mají stejnou nadmořskou výšku</td>
+</tr>
+<tr>
+<td>kladná</td>
+<td>interpolovaný DMR má vyšší nadmořskou výšku</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Porovnávání rastrů</p>
+<p>Pro vzájemné porovnání musí mít oba rastry shodný souřadnicový systém, velikost pixelu, prostorový rozsah a zarovnání rastrové mřížky.</p>
+<p>Výsledný rozdílový rastr vyjadřuje rozdíly mezi oběma modely, nikoliv pouze změny způsobené hydrologickou korekcí.</p>
+</div>
+<hr>
+<h2 id="kartograficka-vizualizace-dat">Kartografická vizualizace dat</h2>
+<p>Prostorová data, která jsme v GIS získali nebo vytvořili, je potřeba vhodně prezentovat.</p>
+<p>Při tvorbě mapy volíme způsob grafického vyjádření jednotlivých datových vrstev s ohledem na charakter dat, účel mapy, její měřítko a cílovou skupinu uživatelů.</p>
+<h3 id="symbologie-rastrovych-dat">Symbologie rastrových dat</h3>
+<p>Rastrová data lze v prostředí ArcGIS Pro vizualizovat různými způsoby. Volba symbologie závisí zejména na tom, jakou informaci hodnoty pixelů reprezentují.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 13v-2h2v2m0 2v-2h2v2m-2-4V9h2v2M9 9V7h2v2m-2 8v-2h2v2M3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2m15 10v2h-2v-2m2-4v2h-2v-2m2-4v2h-2V7m-5-2v2h2V5h2v2h-2v2h2v2h-2v2h2v2h-2v2h2v2h-2v-2h-2v2H5V5Z"></path></svg></span> <strong><strong>Stretch</strong></strong></p>
+<hr class="regular_margin">
+<p>Hodnoty pixelů jsou zobrazeny pomocí spojité barevné stupnice.</p>
+<p>Vhodné například pro vizualizaci nadmořské výšky, teploty, sklonitosti nebo koncentrace určité látky.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 21H2V3h2v16h2v-9h4v9h2V6h4v13h2v-5h4z"></path></svg></span> <strong><strong>Classify</strong></strong></p>
+<hr class="regular_margin">
+<p>Hodnoty pixelů jsou rozděleny do určitého počtu intervalů (tříd). Každé třídě je přiřazena konkrétní barva.</p>
+<p>Vhodné například pro vyjádření výškových stupňů nebo kategorií sklonitosti.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m2.53 19.65 1.34.56v-9.03l-2.43 5.86c-.41 1.02.06 2.19 1.09 2.61m19.5-3.7L17.07 4a2 2 0 0 0-1.81-1.25c-.26 0-.53.04-.79.15L7.1 5.95a2.02 2.02 0 0 0-1.23 1.8c-.01.25.04.54.13.8l5 11.95c.29.78 1.03 1.24 1.81 1.25.26 0 .52-.05.77-.15l7.36-3.05a1.994 1.994 0 0 0 1.09-2.6M7.88 8.75a1 1 0 0 1-1-1 1 1 0 0 1 1-1c.55 0 1 .45 1 1s-.45 1-1 1m-2 11a2 2 0 0 0 2 2h1.45l-3.45-8.34z"></path></svg></span> <strong><strong>Unique Values</strong></strong></p>
+<hr class="regular_margin">
+<p>Každé unikátní hodnotě rastru je přiřazen samostatný symbol, zpravidla barva.</p>
+<p>Vhodné zejména pro rastrová data reprezentující kvalitativní kategorie, například využití půdy nebo půdní typy.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14 6-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22z"></path></svg></span> <strong><strong>Shaded Relief</strong></strong></p>
+<hr class="regular_margin">
+<p>Kombinace barevného vyjádření nadmořské výšky a stínování reliéfu.</p>
+<p>Umožňuje současně vyjádřit výškové poměry i tvary zemského povrchu.</p>
+</li>
+</ul>
+</div>
+<p><a class="md-button md-button--primary" href="https://pro.arcgis.com/en/pro-app/latest/help/data/imagery/symbology-pane.htm"><span>pro.arcgis.com</span><br>Change the symbology of imagery</a></p>
+<h3 id="symbologie-vektorovych-dat">Symbologie vektorových dat</h3>
+<p>Vektorová data lze vizualizovat pomocí bodových, liniových a plošných kartografických znaků.</p>
+<p>Při tvorbě symbologie rozlišujeme, zda zobrazovaný atribut vyjadřuje kvalitativní nebo kvantitativní charakteristiku.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 13.5v8H3v-8zM12 2l5.5 9h-11zm5.5 11c2.5 0 4.5 2 4.5 4.5S20 22 17.5 22 13 20 13 17.5s2-4.5 4.5-4.5"></path></svg></span> <strong><strong>Single Symbol</strong></strong></p>
+<hr class="regular_margin">
+<p>Všechny prvky dané vrstvy jsou zobrazeny stejným kartografickým znakem.</p>
+<p>Například všechny vodní toky zobrazíme modrou linií.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 13.5v8H3v-8zm-2 2H5v4h4zM12 2l5.5 9h-11zm0 3.86L10.08 9h3.84zM17.5 13c2.5 0 4.5 2 4.5 4.5S20 22 17.5 22 13 20 13 17.5s2-4.5 4.5-4.5m0 2a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5"></path></svg></span> <strong><strong>Unique Values</strong></strong></p>
+<hr class="regular_margin">
+<p>Jednotlivým kategoriím atributu jsou přiřazeny odlišné kartografické znaky.</p>
+<p>Například dálnice, silnice I., II. a III. třídy zobrazíme odlišnými liniovými znaky.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 21H2V3h2v16h2v-9h4v9h2V6h4v13h2v-5h4z"></path></svg></span> <strong><strong>Graduated Colors</strong></strong></p>
+<hr class="regular_margin">
+<p>Číselné hodnoty atributu jsou rozděleny do intervalů, kterým jsou přiřazeny barvy odpovídající velikosti hodnoty.</p>
+<p>Vhodné například pro vizualizaci hustoty zalidnění jednotlivých obcí.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 4a8 8 0 0 1 8 8 8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8m0 14a6 6 0 0 0 6-6 6 6 0 0 0-6-6 6 6 0 0 0-6 6 6 6 0 0 0 6 6M3 12a5.99 5.99 0 0 0 4 5.65v2.09c-3.45-.89-6-4.01-6-7.74s2.55-6.85 6-7.74v2.09C4.67 7.17 3 9.39 3 12"></path></svg></span> <strong><strong>Graduated Symbols</strong></strong></p>
+<hr class="regular_margin">
+<p>Prvky jsou rozděleny do tříd podle hodnot číselného atributu. Jednotlivým třídám jsou přiřazeny kartografické znaky různé velikosti.</p>
+<p>Například sídla můžeme zobrazit pomocí kruhových znaků, jejichž velikost odpovídá třídě počtu obyvatel.</p>
+</li>
+</ul>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Volba kartografického znaku</p>
+<p>Při vizualizaci kvalitativních charakteristik využíváme zejména rozdíly v barvě, tvaru nebo struktuře znaku.</p>
+<p>Při vizualizaci kvantitativních charakteristik využíváme zejména rozdíly ve velikosti znaku nebo světlosti barvy.</p>
+</div>
+<hr>
+<h2 id="tvorba-jednoduche-topograficke-mapy">Tvorba jednoduché topografické mapy</h2>
+<p>Cílem této části cvičení je vytvořit jednoduchou topografickou mapu zájmového území, ve které bude výškopis vyjádřen barevnou hypsometrií a stínovaným reliéfem.</p>
+<p>Do mapy dále doplníme vybrané polohopisné prvky – vodní toky, vodní plochy, silnice, železnice a sídla.</p>
+<h3 id="9-priprava-nove-mapy">9. Příprava nové mapy</h3>
+<p>Na záložce <em>Insert</em> vytvořte novou mapu (<em>New Map</em>).</p>
+<p>Do mapy přidejte následující datové vrstvy:</p>
+<ul>
+<li>DMR_TTR,</li>
+<li>vodní toky,</li>
+<li>vodní plochy,</li>
+<li>silnice,</li>
+<li>železnice,</li>
+<li>sídla,</li>
+<li>zájmové území.</li>
+</ul>
+<p>Odstraňte výchozí podkladovou mapu (<em>Basemap → None</em>).</p>
+<p>Nastavte rozsah mapy na zájmové území.</p>
+<p>V panelu <em>Contents</em> vhodně uspořádejte jednotlivé vrstvy. Rastrový DMR bude tvořit spodní vrstvu mapy.</p>
+<div class="admonition note">
+<p class="admonition-title">Pořadí vrstev</p>
+<p>Pořadí vrstev v panelu Contents ovlivňuje pořadí jejich vykreslování v mapě.</p>
+<p>Bodové vrstvy obvykle umisťujeme nad liniové vrstvy, liniové vrstvy nad polygonové vrstvy a rastrová podkladová data.</p>
+</div>
+<h3 id="10-vizualizace-vyskopisu">10. Vizualizace výškopisu</h3>
+<p>Pro vrstvu <code>DMR_TTR</code> nastavte vhodnou symbologii.</p>
+<p>V panelu <em>Symbology</em> si postupně vyzkoušejte:</p>
+<ul>
+<li><em>Stretch</em>,</li>
+<li><em>Classify</em>,</li>
+<li><em>Shaded Relief</em>.</li>
+</ul>
+<p>Pro výslednou mapu využijte symbologii <em>Shaded Relief</em>, která kombinuje barevnou hypsometrii a stínovaný reliéf.</p>
+<p>Zvolte vhodnou barevnou stupnici. Barvy by měly být dostatečně světlé a nevýrazné, aby umožňovaly dobrou čitelnost dalších mapových prvků.</p>
+<div class="admonition tip">
+<p class="admonition-title">Barevná hypsometrie</p>
+<p>Barevná hypsometrie umožňuje vyjádřit nadmořskou výšku prostřednictvím barevné stupnice.</p>
+<p>Tradičně bývají nižší nadmořské výšky zobrazovány zelenými odstíny, vyšší nadmořské výšky žlutými a hnědými odstíny.</p>
+<p>Zelená barva v tomto případě nevyjadřuje vegetaci, ale nadmořskou výšku.</p>
+</div>
+<h3 id="11-vizualizace-polohopisnych-prvku">11. Vizualizace polohopisných prvků</h3>
+<p>Nastavte vhodnou symbologii jednotlivých vektorových vrstev.</p>
+<table>
+<thead>
+<tr>
+<th>Vrstva</th>
+<th>Typ symbologie</th>
+<th>Doporučený kartografický znak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vodní toky</td>
+<td>Single Symbol</td>
+<td>modrá linie</td>
+</tr>
+<tr>
+<td>Vodní plochy</td>
+<td>Single Symbol</td>
+<td>světle modrá plocha</td>
+</tr>
+<tr>
+<td>Silnice</td>
+<td>Unique Values</td>
+<td>liniové znaky odlišené podle kategorie komunikace</td>
+</tr>
+<tr>
+<td>Železnice</td>
+<td>Single Symbol</td>
+<td>tmavý liniový znak</td>
+</tr>
+<tr>
+<td>Sídla</td>
+<td>Single Symbol</td>
+<td>bodový znak</td>
+</tr>
+</tbody>
+</table>
+<p>U vrstvy silnic nastavte symbologii podle atributu obsahujícího informaci o kategorii komunikace.</p>
+<p>Jednotlivé kategorie komunikací vhodně odlište barvou a tloušťkou liniového znaku.</p>
+<div class="admonition tip">
+<p class="admonition-title">Grafická hierarchie mapy</p>
+<p>Významnější objekty by měly být v mapě graficky výraznější než objekty méně významné.</p>
+<p>Například dálnice zobrazíme výraznějším liniovým znakem než silnice III. třídy.</p>
+<p>Při nastavování symbologie vždy posuzujte výsledný vzhled mapy jako celku, nikoliv pouze vzhled jednotlivých vrstev.</p>
+</div>
+<h3 id="12-popisky-geografickych-objektu">12. Popisky geografických objektů</h3>
+<p>Do mapy doplňte názvy sídel.</p>
+<ul>
+<li>vyberte vrstvu sídel v panelu <em>Contents</em>,</li>
+<li>aktivujte záložku <em>Labeling</em>,</li>
+<li>zapněte zobrazování popisků (<em>Label</em>),</li>
+<li>v parametru <em>Field</em> vyberte atribut obsahující název sídla,</li>
+<li>nastavte vhodnou velikost, barvu a typ písma.</li>
+</ul>
+<p>Pro zlepšení čitelnosti popisků nad barevným podkladem můžete využít světlý lem písma (<em>Halo</em>).</p>
+<p>Obdobným způsobem můžete do mapy doplnit také názvy významnějších vodních toků.</p>
+<div class="admonition tip">
+<p class="admonition-title">Popisky v mapě</p>
+<p>Popisky by měly být dobře čitelné a jednoznačně přiřaditelné k příslušným geografickým objektům.</p>
+<p>Neměly by se vzájemně překrývat ani zakrývat důležité mapové prvky.</p>
+</div>
+<hr>
+<h2 id="tvorba-mapove-kompozice">Tvorba mapové kompozice</h2>
+<p>Mapová kompozice představuje uspořádání mapového pole a dalších kompozičních prvků na mapovém listu.</p>
+<p>V prostředí ArcGIS Pro vytváříme mapovou kompozici v samostatném zobrazení označovaném jako <em>Layout</em>.</p>
+<h3 id="zakladni-kompozicni-prvky-mapy">Základní kompoziční prvky mapy</h3>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 4v3h5.5v12h3V7H19V4z"></path></svg></span> <strong><strong>Název mapy</strong></strong></p>
+<hr class="regular_margin">
+<p>Informuje o obsahu mapy a zobrazovaném území.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5a.5.5 0 0 0 .5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5a.5.5 0 0 0-.5-.5M10 5.47l4 1.4v11.66l-4-1.4zm-5 .99 3-1.01v11.7l-3 1.16zm14 11.08-3 1.01V6.86l3-1.16z"></path></svg></span> <strong><strong>Mapové pole</strong></strong></p>
+<hr class="regular_margin">
+<p>Hlavní část mapového listu, ve které jsou zobrazena prostorová data.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"></path></svg></span> <strong><strong>Legenda</strong></strong></p>
+<hr class="regular_margin">
+<p>Vysvětluje význam použitých kartografických znaků a barev.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m1.39 18.36 1.77-1.76L4.58 18l1.06-1.05-1.42-1.41 1.42-1.42 2.47 2.48 1.06-1.06-2.47-2.48 1.41-1.41 1.42 1.41L10.59 12l-1.42-1.41 1.42-1.42 2.47 2.48 1.06-1.06-2.47-2.48 1.41-1.41 1.41 1.41 1.07-1.06-1.42-1.41 1.42-1.42L18 6.7l1.07-1.06-2.47-2.48 1.76-1.77 4.25 4.25L5.64 22.61z"></path></svg></span> <strong><strong>Měřítko</strong></strong></p>
+<hr class="regular_margin">
+<p>Vyjadřuje vztah mezi vzdáleností v mapě a odpovídající vzdáleností ve skutečnosti.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m7 17 3.2-6.8L17 7l-3.2 6.8zm5-5.9a.9.9 0 0 0-.9.9.9.9 0 0 0 .9.9.9.9 0 0 0 .9-.9.9.9 0 0 0-.9-.9M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8 8 8 0 0 0 8 8 8 8 0 0 0 8-8 8 8 0 0 0-8-8"></path></svg></span> <strong><strong>Směrovka</strong></strong></p>
+<hr class="regular_margin">
+<p>Informuje o orientaci mapy, nejčastěji vyznačuje směr k severu.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 9h2V7h-2m1 13c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m-1 15h2v-6h-2z"></path></svg></span> <strong><strong>Tiráž</strong></strong></p>
+<hr class="regular_margin">
+<p>Obsahuje doplňující informace o mapě, například jméno autora, rok vytvoření a zdroje použitých dat.</p>
+</li>
+</ul>
+</div>
+<h3 id="13-vytvoreni-mapoveho-listu">13. Vytvoření mapového listu</h3>
+<p>Na záložce <em>Insert</em> vytvořte novou mapovou kompozici (<em>New Layout</em>).</p>
+<p>Zvolte formát papíru <strong>A4 – Landscape</strong>.</p>
+<p>Pomocí funkce <em>Insert → Map Frame</em> vložte do mapové kompozice vytvořenou mapu.</p>
+<p>Nastavte měřítko mapy na <strong>1 : 25 000</strong>.</p>
+<p>V případě potřeby aktivujte mapové pole (<em>Activate</em>) a upravte polohu zobrazovaného území.</p>
+<h3 id="14-doplneni-kompozicnich-prvku">14. Doplnění kompozičních prvků</h3>
+<p>Pomocí nástrojů na záložce <em>Insert</em> doplňte do mapy jednotlivé kompoziční prvky.</p>
+<table>
+<thead>
+<tr>
+<th>Kompoziční prvek</th>
+<th>Nástroj v ArcGIS Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Název mapy</td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Mapové pole</td>
+<td>Map Frame</td>
+</tr>
+<tr>
+<td>Legenda</td>
+<td>Legend</td>
+</tr>
+<tr>
+<td>Grafické měřítko</td>
+<td>Scale Bar</td>
+</tr>
+<tr>
+<td>Směrovka</td>
+<td>North Arrow</td>
+</tr>
+<tr>
+<td>Tiráž</td>
+<td>Text</td>
+</tr>
+</tbody>
+</table>
+<p>Jako název mapy použijte například:</p>
+<p><strong>TOPOGRAFICKÁ MAPA OKOLÍ ZDIC</strong></p>
+<p>V legendě upravte názvy datových vrstev a jednotlivých kategorií tak, aby byly srozumitelné uživateli mapy.</p>
+<p>Nezapomeňte uvést také informaci o nadmořské výšce, včetně jednotek. Pokud použitá symbologie Shaded Relief nezobrazuje vhodnou výškovou stupnici v legendě, doplňte ji samostatně nebo pro výslednou mapu použijte symbologii Stretch.</p>
+<p>V tiráži uveďte autora mapy, rok vytvoření a zdroje dat.</p>
+<div class="admonition warning">
+<p class="admonition-title">Nejčastější chyby při tvorbě mapy</p>
+<ul>
+<li>Nesrozumitelné názvy vrstev v legendě (např. DMR_TTR).</li>
+<li>Chybějící jednotky číselných hodnot.</li>
+<li>Příliš výrazná podkladová vrstva.</li>
+<li>Nevhodně zvolené barvy a velikosti kartografických znaků.</li>
+<li>Překrývající se nebo špatně čitelné popisky.</li>
+<li>Nevhodné prostorové uspořádání kompozičních prvků.</li>
+<li>Chybějící informace o zdrojích dat.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Výškový podklad mapy</p>
+<p>V rámci tohoto cvičení využíváme jako podklad mapy DMR vytvořený metodou Topo to Raster, abychom prezentovali výsledek naší práce.</p>
+<p>Pro běžnou topografickou mapu však může být vhodnější původní DMR vytvořený z dat leteckého laserového skenování, který podrobněji zachycuje skutečné terénní tvary.</p>
+</div>
+<h3 id="15-export-mapy">15. Export mapy</h3>
+<p>Výslednou mapovou kompozici exportujte pomocí nástroje <em>Share → Export Layout</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Parametr</th>
+<th>Hodnota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File Type</td>
+<td>PDF</td>
+</tr>
+<tr>
+<td>Resolution</td>
+<td>300 dpi</td>
+</tr>
+</tbody>
+</table>
+<p>Před exportem zkontrolujte čitelnost mapy, správnost legendy a přítomnost všech požadovaných kompozičních prvků.</p>
+<hr>
+<h2 id="shrnuti">Shrnutí</h2>
+<p>Po absolvování cvičení byste měli být schopni:</p>
+<ul>
+<li>vysvětlit význam hydrologicky korektního digitálního modelu reliéfu;</li>
+<li>popsat princip interpolační metody Topo to Raster;</li>
+<li>identifikovat bezodtoké sníženiny v digitálním modelu reliéfu;</li>
+<li>vysvětlit rozdíly mezi DMR vytvořeným z LiDAR dat a DMR vytvořeným interpolací vrstevnic a dalších vektorových dat;</li>
+<li>zvolit vhodnou symbologii rastrových a vektorových dat;</li>
+<li>nastavit popisky geografických objektů;</li>
+<li>vytvořit jednoduchou mapovou kompozici a exportovat ji do formátu PDF.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Zpět na začátek
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      <a href="https://geomatics.fsv.cvut.cz" target="_blank">Katedra geomatiky</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;2023-2024
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/CTUGeomatics" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.facebook.com/geomatics.ctu" target="_blank" rel="noopener" title="www.facebook.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256c0 120 82.7 220.8 194.2 248.5V334.2h-52.8V256h52.8v-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H287v175.9C413.8 494.8 512 386.9 512 256"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.instagram.com/geomatics.ctu" target="_blank" rel="noopener" title="www.instagram.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0-.6 230 115 115 0 1 0 .6-230m-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1-.6-149.2m93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1-53.6 0m129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8M399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
