@@ -90,6 +90,8 @@ Zatímco přednášky vás provedou základní teorií, cvičení se věnují pr
      
 10. [Vizualizace geodat a tematická kartografie](./prednasky/Prednaska-10-Vizualizace-geodat-a-tematicka-kartografie.pdf)
 
+11. [Webové mapové služby, interoperabilita a propojení s BIM](./prednasky/Prednaska-11-WebGIS-a-interoperabilita-prostorovych-dat.pdf)
+
 ## Cvičení {: style="margin-bottom:0;"}
 
 účast doporučená
